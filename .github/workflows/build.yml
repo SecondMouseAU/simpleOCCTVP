@@ -74,6 +74,12 @@ jobs:
       - name: Run tests (excluding viewer — no GPU on CI)
         run: cd build && ctest --output-on-failure --exclude-regex viewer
 
+      - name: Check the library carries no build directory
+        run: |
+          if grep -a -F -q "$GITHUB_WORKSPACE" build/libsimpleOCCTVP.dylib; then
+            echo "the library records the build directory"; exit 1
+          fi
+
       - name: Upload dylib
         uses: actions/upload-artifact@v4
         continue-on-error: true   # don't fail CI when account-wide artifact quota is full
@@ -118,6 +124,12 @@ jobs:
 
       - name: Run tests (excluding viewer — no GPU on CI)
         run: cd build && xvfb-run ctest --output-on-failure --exclude-regex viewer
+
+      - name: Check the library carries no build directory
+        run: |
+          if grep -a -F -q "$GITHUB_WORKSPACE" build/libsimpleOCCTVP.so; then
+            echo "the library records the build directory"; exit 1
+          fi
 
       - name: Upload .so
         uses: actions/upload-artifact@v4

@@ -29,6 +29,9 @@ fi
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 DEPS_DIR="$PROJECT_DIR/deps"
+# OCCT writes __FILE__ into exception text that ships in Release builds, so map the checkout away.
+# Quoted inside the string so a directory with a space stays one argument.
+PREFIX_MAP="\"-ffile-prefix-map=$PROJECT_DIR=/simpleOCCTVP\""
 
 # Parse platform argument
 PLATFORM="${1:-auto}"
@@ -130,7 +133,7 @@ case "$PLATFORM" in
         MACOS_SDK=$(xcrun --sdk macosx --show-sdk-path)
         CC=$(xcrun --find clang)
         CXX=$(xcrun --find clang++)
-        MACOS_FLAGS="-arch arm64 -isysroot $MACOS_SDK -mmacosx-version-min=12.0"
+        MACOS_FLAGS="-arch arm64 -isysroot $MACOS_SDK -mmacosx-version-min=12.0 $PREFIX_MAP"
 
         cmake ../occt-src \
             -G "Unix Makefiles" \
@@ -149,7 +152,9 @@ case "$PLATFORM" in
             -G "Unix Makefiles" \
             "${CMAKE_COMMON_OPTS[@]}" \
             -DUSE_XLIB=ON \
-            -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+            -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
+            -DCMAKE_C_FLAGS="$PREFIX_MAP" \
+            -DCMAKE_CXX_FLAGS="$PREFIX_MAP"
         ;;
 
     windows)
