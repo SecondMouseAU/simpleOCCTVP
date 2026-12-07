@@ -4,6 +4,11 @@ project(simpleOCCTVP VERSION 0.1.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# Keep the build directory out of the library: __FILE__ in assert and exception text records it.
+if(NOT MSVC)
+    add_compile_options("-ffile-prefix-map=${CMAKE_SOURCE_DIR}=/simpleOCCTVP")
+endif()
+
 # --------------------
 # OCCT dependency
 # --------------------

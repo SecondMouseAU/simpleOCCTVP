@@ -25,7 +25,7 @@ A C++17 shared library providing a pure C API over [OpenCASCADE](https://dev.ope
 
 ### Option 1: Prebuilt binaries (recommended)
 
-Download the shared library for your platform from the [Releases](https://github.com/SecondMouseAU/simpleOCCTVP/releases) page and place it where your application can find it.
+Download the shared library for your platform from the [Releases](https://github.com/SecondMouseAU/simpleOCCTVP/releases) page and place it where your application can find it. Release binaries are taken from the CI build of the tag, never from a developer machine.
 
 **Directory layout:**
 
